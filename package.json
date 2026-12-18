@@ -1,0 +1,70 @@
+{
+  "name": "dsh-grpc-doctor",
+  "version": "0.1.0",
+  "description": "Zero-token gRPC & Protobuf contract auditor for .proto, JS/TS, Python and Go: flags enums missing 0 UNSPECIFIED defaults, deprecated proto2 required fields or commented-out fields lacking reserved tag guards, plaintext non-localhost channels, RPC calls without deadlines, and unbounded gRPC server frames, plus a proto3 & deadline client generator.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "server/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./assets/icon-180.png",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "grpc",
+    "protobuf",
+    "proto3",
+    "deadlines",
+    "microservices"
+  ],
+  "author": "MeliodasYa",
+  "license": "MIT",
+  "homepage": "https://github.com/MeliodasYa/dsh-grpc-doctor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MeliodasYa/dsh-grpc-doctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MeliodasYa/dsh-grpc-doctor/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run validate && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

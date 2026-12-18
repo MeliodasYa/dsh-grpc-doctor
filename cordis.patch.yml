@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-grpc-doctor
+      name: "dsh-grpc-doctor"
